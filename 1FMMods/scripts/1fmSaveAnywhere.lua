@@ -12,7 +12,7 @@ local lastDeathPointer = 0
 function _OnInit()
 	if GAME_ID == 0xAF71841E and ENGINE_TYPE == "BACKEND" then
 		require("VersionCheck")
-        require("SettingsCheck")
+		require("SettingsCheck")
 	else
 		ConsolePrint("KH1 not detected, not running script")
 	end

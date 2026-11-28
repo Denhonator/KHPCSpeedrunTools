@@ -88,7 +88,7 @@ function _OnFrame()
 
     if inScene or olympusVictoryTransition then
         WriteFloat(animSpeed, animSpeedMult)
-    else if inSummoning then
+    else if inSummoning
         WriteFloat(animSpeed, summonSpeedMult)        
     else
         WriteFloat(animSpeed, 1.0)
