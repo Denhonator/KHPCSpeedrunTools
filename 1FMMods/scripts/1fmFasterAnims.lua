@@ -3,19 +3,19 @@ LUAGUI_AUTH = "denhonator (edited by deathofall84)"
 LUAGUI_DESC = "Speeds up animations during which you can't play"
 
 function _OnInit()
-	if GAME_ID == 0xAF71841E and ENGINE_TYPE == "BACKEND" then
-		require("VersionCheck")
+    if GAME_ID == 0xAF71841E and ENGINE_TYPE == "BACKEND" then
+        require("VersionCheck")
         require("SettingsCheck")
-	else
-		ConsolePrint("KH1 not detected, not running script")
-	end
+    else
+        ConsolePrint("KH1 not detected, not running script")
+    end
 end
 
 function any(array, value)
-	for _, val in pairs(array) do
-		if val == value then return true end
-	end
-	return false
+    for _, val in pairs(array) do
+        if val == value then return true end
+    end
+    return false
 end
 
 function _OnFrame()
@@ -29,10 +29,10 @@ function _OnFrame()
 
     -- Destiny Island dialog safety
     local DIBoatSide =
-    	currentWorld == 1 and
-    	currentRoom == 2 and
-    	(dialogState >= 1
-    		and dialogState <= 5)
+        currentWorld == 1
+        and currentRoom == 2
+        and (dialogState >= 1
+            and dialogState <= 5)
 
     local state = ReadByte(stateFlag)
     local cutscene = ReadInt(inCutscene)
@@ -41,8 +41,8 @@ function _OnFrame()
 
     -- Normal menus
     local menuOpen =
-        ReadByte(menu) ~= 0 or
-        ReadByte(menuCheck) ~= 0
+        ReadByte(menu) ~= 0
+        or ReadByte(menuCheck) ~= 0
 
     -- Shops and synthesis
     local shopUI =
@@ -76,19 +76,19 @@ function _OnFrame()
         and ReadInt(minitimer) > 0
 
     local inScene =
-    	HUD < 1 and
-    	cutscene > 0 and
-    	cutscene ~= 8  and
-    	canSkip ~= 1025 and
-    	sceneSpeedup
+        HUD < 1
+        and cutscene > 0
+        and cutscene ~= 8
+        and canSkip ~= 1025
+        and sceneSpeedup
 
     local inSummoning =
-    	ReadInt(summoning) == 1 and
-    	summonSpeedup
+        ReadInt(summoning) == 1
+        and summonSpeedup
 
     if inScene or olympusVictoryTransition then
         WriteFloat(animSpeed, animSpeedMult)
-    else if inSummoning
+    elseif inSummoning then
         WriteFloat(animSpeed, summonSpeedMult)        
     else
         WriteFloat(animSpeed, 1.0)
