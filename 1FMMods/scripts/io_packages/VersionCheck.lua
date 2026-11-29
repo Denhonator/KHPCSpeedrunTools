@@ -24,7 +24,6 @@ versions_table = {
 	SteamJP_1_0_0_2 = 0x469872,
 }
 
-version = nil
 canExecute = false
 
 function importVars(file)
@@ -56,7 +55,6 @@ function importVars(file)
 	return false
 end
 
-canExecute = true
 ConsolePrint("KH1 detected, running script")
 for _, version_name in ipairs(versions) do
 	if ReadByte(versions_table[version_name]) == 106 then

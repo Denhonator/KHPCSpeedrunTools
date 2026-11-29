@@ -1,8 +1,18 @@
 -- Current Versions are 1.0.0.2 (Steam) and 1.0.0.10 Epic Games Store
-EGSGlobalVersion = 0x705148
-EGSJPVersion = 0x705128
-SteamGlobalVersion = 0x705248
-SteamJPVersion = 0x7051E8
+versions = {
+	"EGSGlobalVersion",
+	"EGSJPVersion",
+	"SteamGlobalVersion",
+	"SteamJPVersion"
+}
+versions_table = {
+	EGSGlobalVersion = 0x705148,
+	EGSJPVersion = 0x705128,
+	SteamGlobalVersion = 0x705248,
+	SteamJPVersion = 0x7051E8,
+}
+
+canExecute = false
 
 function importVars(file)
 	local slashIdx = string.find(file, "/")
@@ -21,20 +31,21 @@ function importVars(file)
 		else
 			ConsolePrint(string.format("Running with %s!", file))
 		end
+		return true
 	end
+	return false
 end
 
 ConsolePrint("Re:CoM detected, running script")
-canExecute = true
-if ReadByte(EGSGlobalVersion) == 106 then
-	importVars("EpicGamesGlobal")
-elseif ReadByte(EGSJPVersion) == 106 then
-	importVars("EpicGamesJP")
-elseif ReadByte(SteamGlobalVersion) == 106 then
-	importVars("SteamGlobal")
-elseif ReadByte(SteamJPVersion) == 106 then
-	importVars("SteamJP")
-else
-	canExecute = false
+for _, version_name in ipairs(versions) do
+	if ReadByte(versions_table[version_name]) == 106 then
+		if importVars(version_name) then
+			canExecute = true
+			break
+		end
+	end
+end
+
+if not canExecute then
 	ConsolePrint("\n\n!!!!!!!! VERSION ERROR !!!!!!!!\n\nVersion check failed, check variable file version numbers against game version")
 end
