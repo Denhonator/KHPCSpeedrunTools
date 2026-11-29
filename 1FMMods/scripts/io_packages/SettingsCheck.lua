@@ -1,4 +1,4 @@
-canExecute = false
+hasSettings = false
 
 file_names = {
 	"custom_settings",
@@ -15,15 +15,15 @@ function importSettings(file)
 	return true
 end
 
-canExecute = true
+hasSettings = true
 ConsolePrint("KH1 detected, running script")
 for _, file_name in ipairs(file_names) do
 	if importSettings(file_name) == true then
-		canExecute = true
+		hasSettings = true
 		break
 	end
 end
 
-if not canExecute then
+if not hasSettings then
 	ConsolePrint("\n\n!!!!!!!! ERROR !!!!!!!!\n\nSettings file not found, ensure that one of settings.lua, cheat_settings.lua, or custom_settings.lua are in the io_packages folder.")
 end

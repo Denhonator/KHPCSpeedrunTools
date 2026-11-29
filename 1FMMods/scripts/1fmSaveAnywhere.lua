@@ -44,7 +44,7 @@ local function SoftReset()
 end
 
 function _OnFrame()
-	if canExecute then
+	if canExecute and hasSettings then
 		if ReadByte(titlescreenpicture) == 0 then
 			WriteByte(title, 1)
 		end
