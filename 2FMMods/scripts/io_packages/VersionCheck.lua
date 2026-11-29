@@ -21,7 +21,6 @@ versions_table = {
 	SteamJP_1_0_0_2 = 0x660E74,
 }
 
-version = nil
 canExecute = false
 
 function importVars(file)

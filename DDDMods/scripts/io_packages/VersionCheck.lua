@@ -1,9 +1,20 @@
 -- Current Versions are 1.0.0.2 (Steam) and 1.0.0.10 Epic Games Store
-EGSGlobalVersion = 0x8A90A6
--- This version is not common or owned by a maintainer thus can not be checked
--- EGSJPVersion = 0x8A90A6
-SteamGlobalVersion = 0x8A9103
-SteamJPVersion = 0x8A90A3
+versions = {
+	"EGSGlobalVersion",
+	-- This version is not common or owned by a maintainer thus can not be checked
+	-- "EGSJPVersion",
+	"SteamGlobalVersion",
+	"SteamJPVersion"
+}
+versions_table = {
+	EGSGlobalVersion = 0x8A90A6,
+	-- This version is not common or owned by a maintainer thus can not be checked
+	-- EGSJPVersion = 0x8A90A6
+	SteamGlobalVersion = 0x8A9103,
+	SteamJPVersion = 0x8A90A3,
+}
+
+canExecute = false
 
 function importVars(file)
 	local slashIdx = string.find(file, "/")
@@ -22,21 +33,21 @@ function importVars(file)
 		else
 			ConsolePrint(string.format("Running with %s!", file))
 		end
+		return true
 	end
+	return false
 end
 
 ConsolePrint("Dream Drop Distance deteceted, running script")
-canExecute = true
-if ReadByte(EGSGlobalVersion) == 106 then
-	importVars("EpicGamesGlobal")
--- This version is not common or owned by a maintainer thus can not be checked
--- elseif ReadByte(EGSJPVersion) == 106 then
--- 	importVars("EpicGamesJP")
-elseif ReadByte(SteamGlobalVersion) == 106 then
-	importVars("SteamGlobal")
-elseif ReadByte(SteamJPVersion) == 106 then
-	importVars("SteamJP")
-else
-	canExecute = false
+for _, version_name in ipairs(versions) do
+	if ReadByte(versions_table[version_name]) == 106 then
+		if importVars(version_name) then
+			canExecute = true
+			break
+		end
+	end
+end
+
+if not canExecute then
 	ConsolePrint("\n\n!!!!!!!! VERSION ERROR !!!!!!!!\n\nVersion check failed, check variable file version numbers against game version")
 end

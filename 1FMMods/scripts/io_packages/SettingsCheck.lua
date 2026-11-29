@@ -15,7 +15,6 @@ function importSettings(file)
 	return true
 end
 
-hasSettings = true
 ConsolePrint("KH1 detected, running script")
 for _, file_name in ipairs(file_names) do
 	if importSettings(file_name) == true then
