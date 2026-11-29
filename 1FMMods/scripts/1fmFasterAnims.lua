@@ -19,7 +19,7 @@ function any(array, value)
 end
 
 function _OnFrame()
-    if not canExecute then
+    if not canExecute or not hasSettings then
         return
     end
 

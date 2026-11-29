@@ -14,7 +14,7 @@ function _OnInit()
 end
 
 function _OnFrame()
-	if canExecute then
+	if canExecute and hasSettings then
 		WriteFloat(textTrans, 0) --finishes box transitions
 		if ReadShort(textProg) > lastProg and lastProg > 0 and textSpeedup then --1 frame turbo
 			WriteFloat(textSpeed, 100.0)
