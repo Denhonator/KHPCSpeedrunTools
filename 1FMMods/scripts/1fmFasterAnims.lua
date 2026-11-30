@@ -44,7 +44,7 @@ function _OnFrame()
         ReadByte(menu) ~= 0
         or ReadByte(menuCheck) ~= 0
 
-    -- Shops and synthesis
+    -- Shops and synthesis, ensures this only triggers in TT and AG
     local shopUI =
         (dialogState == 7
             and state == 12)
@@ -53,6 +53,9 @@ function _OnFrame()
             and state == 14
             and cutscene == 2
             and canSkip == 3072)
+        and 
+        (currentWorld == 3
+            or currentWorld == 8)
 
     -- Olympus Coliseum selection screen
     local olympusMenu =
