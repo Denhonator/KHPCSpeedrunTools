@@ -46,13 +46,13 @@ function _OnFrame()
 
     -- Shops and synthesis, ensures this only triggers in TT and AG
     local shopUI =
-        (dialogState == 7
+        ((dialogState == 7
             and state == 12)
         or
         (dialogState == 0
             and state == 14
             and cutscene == 2
-            and canSkip == 3072)
+            and canSkip == 3072))
         and 
         (currentWorld == 3
             or currentWorld == 8)
