@@ -41,8 +41,10 @@ function _OnFrame()
 
     -- Normal menus
     local menuOpen =
-        ReadByte(menu) ~= 0
-        or ReadByte(menuCheck) ~= 0
+        ReadByte(inGummi) ~= 0
+        and
+        (ReadByte(menu) ~= 0
+            or ReadByte(menuCheck) ~= 0)
 
     -- Shops and synthesis, ensures this only triggers in TT and AG
     local shopUI =
